@@ -35,6 +35,8 @@ def create_vit_model(num_classes=2):
         print(f'timm not available: {e}, using ResNet18 fallback')
         from torchvision import models
         from torch import nn
+import utils.transport
+import utils.session
         model = models.resnet18(pretrained=False)
         model.fc = nn.Linear(model.fc.in_features, num_classes)
         return model
